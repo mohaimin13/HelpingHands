@@ -13,12 +13,14 @@ body {
 }
 
 /* Main Layout */
+
 .dashboard-container {
     display: flex;
     min-height: 100vh;
 }
 
 /* Sidebar */
+
 .sidebar {
     width: 258px;
     flex: 0 0 258px;
@@ -65,8 +67,11 @@ body {
     color: #151515;
 }
 
+/* Logout */
+
 .logout-btn {
     margin-top: auto;
+    width: 100%;
     padding: 13px 15px;
     background: #202125;
     color: white;
@@ -85,6 +90,7 @@ body {
 }
 
 /* Main Content */
+
 .main-content {
     flex: 1;
     min-width: 0;
@@ -92,6 +98,7 @@ body {
 }
 
 /* Header */
+
 .top-header {
     display: flex;
     justify-content: space-between;
@@ -126,6 +133,7 @@ body {
 }
 
 /* Statistics */
+
 .stats-container {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -161,6 +169,7 @@ body {
 }
 
 /* Volunteer Section */
+
 .volunteer-section {
     background: white;
     padding: 27px;
@@ -209,6 +218,7 @@ body {
 }
 
 /* Search */
+
 .search-container {
     margin-bottom: 20px;
 }
@@ -231,6 +241,7 @@ body {
     box-shadow: 0 0 0 3px rgba(20,20,20,.045);
 }
 
+/* Volunteer Form */
 
 .form-container {
     display: none;
@@ -263,6 +274,7 @@ body {
 .form-group input,
 .form-group textarea,
 .form-group select {
+    width: 100%;
     padding: 13px 14px;
     border: 1px solid #dedfe3;
     border-radius: 9px;
@@ -320,12 +332,14 @@ body {
     background: #d5d5d8;
 }
 
+/* Table */
 
 .table-container {
     width: 100%;
     overflow-x: auto;
     border: 1px solid #ededf0;
     border-radius: 12px;
+    -webkit-overflow-scrolling: touch;
 }
 
 table {
@@ -369,6 +383,7 @@ tbody tr:last-child td {
     border-bottom: none;
 }
 
+/* Action Buttons */
 
 .edit-btn,
 .delete-btn {
@@ -400,6 +415,7 @@ tbody tr:last-child td {
     background: #dedee1;
 }
 
+/* Status */
 
 .status-active {
     display: inline-block;
@@ -421,6 +437,7 @@ tbody tr:last-child td {
     font-weight: 700;
 }
 
+/* Tablet Responsive */
 
 @media (max-width: 900px) {
     .sidebar {
@@ -433,10 +450,15 @@ tbody tr:last-child td {
     }
 }
 
+/* Phone Responsive */
+
 @media (max-width: 650px) {
+
     .dashboard-container {
         flex-direction: column;
     }
+
+    /* Sidebar */
 
     .sidebar {
         width: 100%;
@@ -444,80 +466,229 @@ tbody tr:last-child td {
         padding: 20px 16px 16px;
     }
 
-    .logo {
-        margin-bottom: 15px;
+    .sidebar h2 {
+        margin: 0 4px 18px;
+        font-size: 21px;
     }
 
-    .sidebar-menu {
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
+    .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
     }
 
-    .sidebar-menu a {
-        padding: 9px 11px;
+    .sidebar nav a {
+        padding: 11px 12px;
         font-size: 13px;
+        text-align: center;
+    }
+
+    .sidebar nav a:hover {
+        transform: none;
     }
 
     .logout-btn {
         margin-top: 15px;
+        padding: 11px 12px;
+        font-size: 13px;
     }
 
+    /* Main Content */
+
     .main-content {
+        width: 100%;
         padding: 24px 16px 30px;
     }
+
+    /* Header */
 
     .top-header {
         align-items: flex-start;
         flex-direction: column;
         gap: 12px;
+        margin-bottom: 22px;
     }
 
     .top-header h1 {
         font-size: 25px;
     }
 
+    .top-header p {
+        font-size: 13px;
+    }
+
+    .user-info {
+        padding: 9px 13px;
+        font-size: 12px;
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    /* Statistics */
+
     .stats-container {
-        grid-template-columns: 1fr;
-        gap: 12px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+        margin-bottom: 18px;
     }
 
     .stat-card {
-        padding: 20px;
+        padding: 18px 15px;
+        border-radius: 14px;
     }
 
+    .stat-card h3 {
+        font-size: 11px;
+        margin-bottom: 12px;
+        line-height: 1.4;
+    }
+
+    .stat-card h2 {
+        font-size: 24px;
+    }
+
+    /* Volunteer Section */
+
     .volunteer-section {
-        padding: 18px 15px;
+        padding: 21px 19px;
+        border-radius: 15px;
     }
 
     .section-header {
         align-items: flex-start;
         flex-direction: column;
+        gap: 13px;
+        margin-bottom: 20px;
+    }
+
+    .section-header h2 {
+        font-size: 19px;
+    }
+
+    .section-header p {
+        font-size: 13px;
     }
 
     #addVolunteerBtn {
         width: 100%;
+        padding: 12px 15px;
     }
 
+    /* Search */
+
+    .search-container {
+        margin-bottom: 16px;
+    }
+
+    .search-container input {
+        padding: 12px 13px;
+        font-size: 13px;
+    }
+
+    /* Form */
+
     .form-container {
-        padding: 18px 14px;
+        padding: 18px;
+        margin-bottom: 20px;
+    }
+
+    .form-container h2 {
+        font-size: 18px;
+        margin-bottom: 17px;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    .form-buttons {
+        gap: 8px;
     }
 
     .form-buttons button {
         flex: 1;
+        padding: 11px 13px;
+        font-size: 13px;
+    }
+
+    /* Table */
+
+    .table-container {
+        border-radius: 10px;
+    }
+
+    table {
+        min-width: 750px;
+    }
+
+    th,
+    td {
+        padding: 13px 11px;
+        font-size: 12px;
+    }
+
+    .edit-btn,
+    .delete-btn {
+        padding: 7px 10px;
+        font-size: 11px;
     }
 }
 
+/*  Phones */
+
 @media (max-width: 370px) {
+
     .main-content {
-        padding: 20px 12px;
+        padding: 20px 12px 26px;
+    }
+
+    .sidebar {
+        padding: 18px 12px 14px;
+    }
+
+    .sidebar nav a {
+        padding: 10px 7px;
+        font-size: 12px;
     }
 
     .top-header h1 {
         font-size: 22px;
     }
 
+    .stats-container {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 17px;
+    }
+
     .stat-card h2 {
         font-size: 25px;
+    }
+
+    .volunteer-section {
+        padding: 18px 14px;
+    }
+
+    .form-container {
+        padding: 15px;
+    }
+
+    .form-buttons {
+        flex-direction: column;
+    }
+
+    .form-buttons button {
+        width: 100%;
     }
 }

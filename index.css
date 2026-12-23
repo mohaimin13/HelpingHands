@@ -162,7 +162,7 @@ button {
 
 .hero h1 span {
     display: block;
-    color: #777b84;
+    color: #010510;
 }
 
 .hero-content > p {
@@ -444,10 +444,10 @@ button {
 }
 
 .step-number {
-    margin-bottom: 20px;
+    margin-bottom: 30px;
     font-size: 28px;
     font-weight: 800;
-    color: #b7b7b7;
+    color: #090000;
 }
 
 .step-card h3 {

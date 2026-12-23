@@ -11,7 +11,6 @@
     --shadow: 0 8px 28px rgba(18, 20, 24, 0.055);
 }
 
-
 * {
     margin: 0;
     padding: 0;
@@ -30,6 +29,7 @@ body {
     min-height: 100vh;
 }
 
+/* Sidebar */
 
 .sidebar {
     width: 258px;
@@ -78,6 +78,7 @@ body {
     box-shadow: 0 5px 16px rgba(0,0,0,.16);
 }
 
+/* Logout */
 
 .logout-btn {
     margin-top: auto;
@@ -99,12 +100,15 @@ body {
     border-color: #fff;
 }
 
+/* Main Content */
+
 .main-content {
     flex: 1;
     min-width: 0;
     padding: 38px 42px;
 }
 
+/* Header */
 
 .top-header {
     display: flex;
@@ -142,6 +146,7 @@ body {
     white-space: nowrap;
 }
 
+/* Statistics */
 
 .stats-container {
     display: grid;
@@ -182,6 +187,7 @@ body {
     letter-spacing: -.5px;
 }
 
+/* Campaign Section */
 
 .campaign-section {
     background: var(--surface);
@@ -231,6 +237,7 @@ body {
 }
 
 /* Search */
+
 .search-container {
     margin-bottom: 20px;
 }
@@ -253,7 +260,8 @@ body {
     box-shadow: 0 0 0 3px rgba(20,20,20,.045);
 }
 
-/* Form */
+/* Campaign Form */
+
 .form-container {
     display: none;
     background: var(--soft);
@@ -285,6 +293,7 @@ body {
 .form-group input,
 .form-group textarea,
 .form-group select {
+    width: 100%;
     padding: 13px 14px;
     border: 1px solid #dedfe3;
     border-radius: 9px;
@@ -343,11 +352,13 @@ body {
 }
 
 /* Table */
+
 .table-container {
     width: 100%;
     overflow-x: auto;
     border: 1px solid #ededf0;
     border-radius: 12px;
+    -webkit-overflow-scrolling: touch;
 }
 
 table {
@@ -392,6 +403,7 @@ tbody tr:last-child td {
 }
 
 /* Action Buttons */
+
 .edit-btn,
 .delete-btn {
     border: 1px solid #e5e5e7;
@@ -423,6 +435,7 @@ tbody tr:last-child td {
 }
 
 /* Status */
+
 .status-active,
 .status-completed,
 .status-inactive {
@@ -448,7 +461,8 @@ tbody tr:last-child td {
     background: #dddddd;
 }
 
-/* Tablet Responsive */
+
+
 @media (max-width: 1050px) {
     .main-content {
         padding: 30px 26px;
@@ -460,11 +474,15 @@ tbody tr:last-child td {
     }
 }
 
-/* Mobile Responsive */
+
+
 @media (max-width: 650px) {
+
     .dashboard-container {
         flex-direction: column;
     }
+
+    /* Sidebar */
 
     .sidebar {
         width: 100%;
@@ -480,25 +498,39 @@ tbody tr:last-child td {
     .sidebar nav {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 7px;
+        gap: 8px;
     }
 
     .sidebar nav a {
         padding: 11px 12px;
         font-size: 13px;
+        text-align: center;
+    }
+
+    .sidebar nav a:hover {
+        transform: none;
     }
 
     .logout-btn {
+        width: 100%;
         margin-top: 15px;
+        padding: 11px 12px;
+        font-size: 13px;
     }
 
+    /* Main Content */
+
     .main-content {
+        width: 100%;
         padding: 24px 16px 30px;
     }
+
+    /* Header */
 
     .top-header {
         align-items: flex-start;
         flex-direction: column;
+        gap: 13px;
         margin-bottom: 22px;
     }
 
@@ -506,9 +538,20 @@ tbody tr:last-child td {
         font-size: 26px;
     }
 
+    .top-header p {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
     .user-info {
         padding: 9px 13px;
+        font-size: 12px;
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
     }
+
+    /* Statistics */
 
     .stats-container {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -524,11 +567,14 @@ tbody tr:last-child td {
     .stat-card h3 {
         font-size: 11px;
         margin-bottom: 12px;
+        line-height: 1.4;
     }
 
     .stat-card h2 {
         font-size: 24px;
     }
+
+    /* Campaign Section */
 
     .campaign-section {
         padding: 21px 19px;
@@ -538,20 +584,129 @@ tbody tr:last-child td {
     .section-header {
         align-items: flex-start;
         flex-direction: column;
+        gap: 13px;
+        margin-bottom: 20px;
+    }
+
+    .section-header h2 {
+        font-size: 19px;
+    }
+
+    .section-header p {
+        font-size: 13px;
     }
 
     #addCampaignBtn {
         width: 100%;
+        padding: 12px 15px;
     }
+
+    /* Search */
+
+    .search-container {
+        margin-bottom: 16px;
+    }
+
+    .search-container input {
+        padding: 12px 13px;
+        font-size: 13px;
+    }
+
+    /* Form */
 
     .form-container {
         padding: 18px;
+        margin-bottom: 20px;
+    }
+
+    .form-container h2 {
+        font-size: 18px;
+        margin-bottom: 17px;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    .form-buttons {
+        gap: 8px;
+    }
+
+    .form-buttons button {
+        flex: 1;
+        padding: 11px 13px;
+        font-size: 13px;
+    }
+
+    /* Table */
+
+    .table-container {
+        border-radius: 10px;
+    }
+
+    table {
+        min-width: 850px;
+    }
+
+    th,
+    td {
+        padding: 13px 11px;
+        font-size: 12px;
+    }
+
+    .edit-btn,
+    .delete-btn {
+        padding: 7px 10px;
+        font-size: 11px;
     }
 }
 
+/* Small Phones */
 
 @media (max-width: 370px) {
+
+    .sidebar {
+        padding: 18px 12px 14px;
+    }
+
+    .sidebar nav a {
+        padding: 10px 7px;
+        font-size: 12px;
+    }
+
+    .main-content {
+        padding: 21px 12px 26px;
+    }
+
     .stats-container {
         grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 17px;
+    }
+
+    .campaign-section {
+        padding: 18px 14px;
+    }
+
+    .form-container {
+        padding: 15px;
+    }
+
+    .form-buttons {
+        flex-direction: column;
+    }
+
+    .form-buttons button {
+        width: 100%;
     }
 }

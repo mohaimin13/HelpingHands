@@ -11,7 +11,6 @@
     --shadow: 0 8px 28px rgba(18, 20, 24, 0.055);
 }
 
-
 * {
     margin: 0;
     padding: 0;
@@ -99,13 +98,11 @@ body {
     border-color: #fff;
 }
 
-
 .main-content {
     flex: 1;
     min-width: 0;
     padding: 38px 42px;
 }
-
 
 .top-header {
     display: flex;
@@ -142,7 +139,6 @@ body {
     font-weight: 700;
     white-space: nowrap;
 }
-
 
 .stats-container {
     display: grid;
@@ -202,7 +198,6 @@ body {
     font-size: 20px;
     letter-spacing: -.3px;
 }
-
 
 .table-container {
     width: 100%;
@@ -299,19 +294,23 @@ tbody tr:last-child td {
     .sidebar nav a {
         padding: 11px 12px;
         font-size: 13px;
+        text-align: center;
     }
 
     .logout-btn {
+        width: 100%;
         margin-top: 15px;
     }
 
     .main-content {
+        width: 100%;
         padding: 24px 16px 30px;
     }
 
     .top-header {
         align-items: flex-start;
         flex-direction: column;
+        gap: 12px;
         margin-bottom: 22px;
     }
 
@@ -319,8 +318,16 @@ tbody tr:last-child td {
         font-size: 26px;
     }
 
+    .top-header p {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
     .user-info {
+        max-width: 100%;
         padding: 9px 13px;
+        white-space: normal;
+        overflow-wrap: anywhere;
     }
 
     .stats-container {
@@ -341,18 +348,65 @@ tbody tr:last-child td {
 
     .stat-card h2 {
         font-size: 24px;
+        overflow-wrap: anywhere;
     }
 
     .report-section {
-        padding: 21px 19px;
+        padding: 19px 14px;
         border-radius: 15px;
         margin-bottom: 18px;
     }
+
+    .section-header {
+        margin-bottom: 15px;
+    }
+
+    .section-header h2 {
+        font-size: 18px;
+    }
+
+    .table-container {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+        min-width: 650px;
+    }
+
+    th,
+    td {
+        padding: 13px 11px;
+        font-size: 12px;
+    }
+
+    .report-note {
+        font-size: 12px;
+        margin: 16px 0;
+    }
 }
 
-
+/* Small Phone */
 @media (max-width: 370px) {
+    .main-content {
+        padding: 20px 12px 25px;
+    }
+
     .stats-container {
         grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+
+    .report-section {
+        padding: 17px 11px;
+    }
+
+    .top-header h1 {
+        font-size: 24px;
     }
 }

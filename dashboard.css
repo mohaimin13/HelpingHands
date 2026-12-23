@@ -11,7 +11,6 @@
     --shadow: 0 8px 28px rgba(18,20,24,.055);
 }
 
-
 * {
     margin: 0;
     padding: 0;
@@ -29,6 +28,7 @@ body {
     min-height: 100vh;
 }
 
+/* Sidebar */
 
 .sidebar {
     width: 258px;
@@ -52,6 +52,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 7px;
+    flex: 1;
 }
 
 .sidebar nav a {
@@ -77,9 +78,17 @@ body {
     box-shadow: 0 5px 16px rgba(0,0,0,.16);
 }
 
+.sidebar-bottom {
+    margin-top: auto;
+    width: 100%;
+}
+
+.sidebar-bottom form {
+    width: 100%;
+}
 
 .logout-btn {
-    margin-top: auto;
+    width: 100%;
     padding: 13px 15px;
     background: #202125;
     color: #f4f4f5;
@@ -96,6 +105,7 @@ body {
     border-color: #fff;
 }
 
+/* Main Content */
 
 .main-content {
     flex: 1;
@@ -138,6 +148,7 @@ body {
     white-space: nowrap;
 }
 
+/* Welcome Section */
 
 .welcome-section {
     position: relative;
@@ -159,8 +170,9 @@ body {
     top: -115px;
     border: 1px solid rgba(255,255,255,.12);
     border-radius: 50%;
-    box-shadow: 0 0 0 28px rgba(255,255,255,.025),
-                0 0 0 58px rgba(255,255,255,.02);
+    box-shadow:
+        0 0 0 28px rgba(255,255,255,.025),
+        0 0 0 58px rgba(255,255,255,.02);
     pointer-events: none;
 }
 
@@ -182,6 +194,7 @@ body {
     line-height: 1.7;
 }
 
+/* Statistics */
 
 .stats-container {
     display: grid;
@@ -222,6 +235,7 @@ body {
     letter-spacing: -.5px;
 }
 
+/* Recent Activity */
 
 .recent-activity {
     min-height: 180px;
@@ -269,6 +283,7 @@ body {
     transform: translateY(-2px);
 }
 
+/* Tablet Design */
 
 @media (max-width: 1050px) {
     .main-content {
@@ -285,11 +300,16 @@ body {
     }
 }
 
+/* Phone Responsive Design */
 
 @media (max-width: 650px) {
+
     .dashboard-container {
         flex-direction: column;
+        min-height: 100vh;
     }
+
+    /* Sidebar */
 
     .sidebar {
         width: 100%;
@@ -305,24 +325,40 @@ body {
     .sidebar nav {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
     }
 
     .sidebar nav a {
         padding: 11px 12px;
         font-size: 13px;
+        text-align: center;
+        border-radius: 9px;
     }
 
-    .logout-btn {
+    .sidebar nav a:hover {
+        transform: none;
+    }
+
+    .sidebar-bottom {
         margin-top: 15px;
     }
 
+    .logout-btn {
+        padding: 11px 12px;
+        font-size: 13px;
+    }
+
+    /* Main Content */
+
     .main-content {
+        width: 100%;
         padding: 24px 16px 30px;
     }
 
     .topbar {
         align-items: flex-start;
         flex-direction: column;
+        gap: 13px;
         margin-bottom: 22px;
     }
 
@@ -330,9 +366,20 @@ body {
         font-size: 26px;
     }
 
+    .topbar p {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
     .user-info {
         padding: 9px 13px;
+        font-size: 12px;
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
     }
+
+    /* Welcome Section */
 
     .welcome-section {
         padding: 25px 23px;
@@ -344,7 +391,22 @@ body {
         font-size: 21px;
     }
 
+    .welcome-section p {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .welcome-section::after {
+        width: 170px;
+        height: 170px;
+        right: -65px;
+        top: -85px;
+    }
+
+    /* Statistics */
+
     .stats-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 11px;
         margin-bottom: 18px;
     }
@@ -357,21 +419,73 @@ body {
     .stat-card h3 {
         font-size: 11px;
         margin-bottom: 12px;
+        line-height: 1.4;
     }
 
     .stat-card p {
         font-size: 24px;
     }
 
+    /* Recent Activity */
+
     .recent-activity {
+        min-height: 150px;
         padding: 21px 19px;
         border-radius: 15px;
     }
+
+    .recent-activity h2 {
+        font-size: 17px;
+        margin-bottom: 14px;
+    }
+
+    #activityList p,
+    #userSection .recent-activity p {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    #userSection .recent-activity a {
+        padding: 10px 14px;
+        font-size: 12px;
+    }
 }
 
+/* Phones */
 
 @media (max-width: 370px) {
+
+    .main-content {
+        padding: 21px 12px 26px;
+    }
+
+    .sidebar {
+        padding: 18px 12px 14px;
+    }
+
+    .sidebar nav a {
+        padding: 10px 7px;
+        font-size: 12px;
+    }
+
+    .welcome-section {
+        padding: 22px 18px;
+    }
+
+    .welcome-section h2 {
+        font-size: 19px;
+    }
+
     .stats-container {
         grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 17px;
+    }
+
+    .recent-activity {
+        padding: 19px 16px;
     }
 }
